@@ -5,6 +5,7 @@ const ENTRY =
 
 const CHAR_LIMIT = 140;
 
+// Reject leading/trailing whitespace: it would break the single-line contract and make the entry fail the gate.
 const trimmed = ENTRY.trim();
 if (ENTRY !== trimmed || trimmed.length === 0 || [...ENTRY].length > CHAR_LIMIT || ENTRY.includes("\n")) {
   console.error("entry failed validation");
