@@ -6,9 +6,9 @@ const ENTRY =
 
 const CHAR_LIMIT = 140;
 const entryLen = [...ENTRY].length;
-if (ENTRY.trim().length === 0 || entryLen > CHAR_LIMIT || ENTRY.includes("\n")) {
+if (ENTRY !== ENTRY.trim() || ENTRY.trim().length === 0 || entryLen > CHAR_LIMIT || ENTRY.includes("\n")) {
   console.error(
-    `Invalid entry: ${entryLen} chars (limit ${CHAR_LIMIT}), must be a non-blank single line within the limit.`,
+    `Invalid entry: ${entryLen} chars (limit ${CHAR_LIMIT}), must be a non-blank single line within the limit with no leading or trailing whitespace.`,
   );
   process.exit(1);
 }
